@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cetak Laporan Kehadiran</title>
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <style>
+        @media print {
+            @page {
+                size: A4 landscape;
+                margin: 10mm;
+            }
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .page-break {
+                page-break-after: always;
+            }
+        }
+        .border-black-all th, .border-black-all td {
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body class="bg-white text-black font-sans text-xs">
+
+    <!-- Controls (Hidden on Print) -->
+    <div class="no-print bg-gray-200 p-4 mb-4 flex gap-4 items-center justify-center border-b border-gray-300">
+        <div>
+            <label class="font-bold mr-2">Bulan:</label>
+            <select id="monthSelect" class="p-2 border rounded">
+                <option value="0">Januari</option>
+                <option value="1">Februari</option>
+                <option value="2">Maret</option>
+                <option value="3">April</option>
+                <option value="4">Mei</option>
+                <option value="5">Juni</option>
+                <option value="6">Juli</option>
+                <option value="7">Agustus</option>
+                <option value="8">September</option>
+                <option value="9">Oktober</option>
+                <option value="10">November</option>
+                <option value="11">Desember</option>
+            </select>
+        </div>
+        <div>
+            <label class="font-bold mr-2">Tahun:</label>
+            <input type="number" id="yearSelect" class="p-2 border rounded w-24" value="2025">
+        </div>
+        <button id="generateBtn" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Tampilkan Laporan</button>
+        <button onclick="window.print()" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Cetak / PDF</button>
+        <a href="/dashboard.html" class="bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700">Kembali</a>
+    </div>
+
+    <!-- Report Area -->
+    <div id="reportContainer" class="p-4 mx-auto max-w-[297mm]">
+        <!-- Header -->
+        <div class="text-center mb-6">
+            <h1 class="text-lg font-bold uppercase">DAFTAR KEHADIRAN GURU DAN STAFF SD INPRES LELINGLUAN</h1>
+            <h2 class="text-lg font-bold uppercase">TAHUN AJARAN <span id="displayYearRange">2025/2026</span></h2>
+        </div>
+
+        <div class="mb-2 font-bold">
+            <p>Bulan: <span id="displayMonth">Oktober</span></p>
+            <p>Tahun: <span id="displayYear">2025</span></p>
+        </div>
+
+        <!-- Table -->
+        <div class="overflow-x-auto">
+            <table class="w-full border-collapse border border-black border-black-all text-center">
+                <thead>
+                    <tr>
+                        <th rowspan="3" class="w-8">No</th>
+                        <th rowspan="3" class="w-48 text-left px-2">Nama</th>
+                        <th colspan="12" class="py-1">Hari Efektif</th>
+                    </tr>
+                    <tr id="dayNameRow">
+                        <!-- Will be populated by JS: Senin, Selasa, ... -->
+                    </tr>
+                    <tr id="dateRow">
+                        <!-- Will be populated by JS: 13/10/2025, ... -->
+                    </tr>
+                    <tr id="typeRow">
+                        <!-- Will be populated by JS: Masuk | Pulang repeated -->
+                    </tr>
+                </thead>
+                <tbody id="reportBody">
+                    <!-- Rows -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Signature -->
+        <div class="mt-12 flex justify-end">
+            <div class="text-left w-64">
+                <p class="mb-16">Lelingluan, <span id="lastDayOfMonth">31 Oktober 2025</span><br>Kepala Sekolah</p>
+                <p class="font-bold underline">SOFERET S DOMAKUBUN,S.Pd</p>
+                <p>NIP. 19680606 199111 1 001</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/js/print.js"></script>
+</body>
+</html>
